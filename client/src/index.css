@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 247 247 245; /* #F7F7F5 warm off-white */
+  --card: 255 255 255;
+  --line: 232 230 225;
+  --ink: 24 24 27;
+  --muted: 113 113 122;
+  --accent: 79 91 168; /* muted indigo */
+  --soft: 238 240 250;
+}
+
+.dark {
+  --bg: 15 15 17;
+  --card: 24 24 27;
+  --line: 44 44 50;
+  --ink: 244 244 245;
+  --muted: 161 161 170;
+  --accent: 132 143 226;
+  --soft: 33 35 58;
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+  * { @apply border-line; }
+  ::selection { background: rgb(var(--accent) / 0.25); }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: rgb(var(--line)); border-radius: 999px; border: 2px solid rgb(var(--bg)); }
+}
+
+@layer components {
+  .card { @apply rounded-2xl border border-line bg-card shadow-card; }
+  .input {
+    @apply w-full rounded-lg border border-line bg-card px-3 py-2 text-sm text-ink outline-none transition
+      placeholder:text-muted/70 focus:border-accent focus:ring-2 focus:ring-accent/20;
+  }
+  .label { @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-muted; }
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold transition
+      active:scale-[.97] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary { @apply btn bg-accent text-white shadow-card hover:brightness-110; }
+  .btn-ghost { @apply btn text-muted hover:bg-ink/5 hover:text-ink; }
+  .btn-outline { @apply btn border border-line bg-card text-ink hover:bg-ink/5; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold; }
+  .kbd { @apply rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[10px] font-semibold text-muted; }
+  .skeleton { @apply relative overflow-hidden rounded-lg bg-ink/[0.06]; }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full;
+    background: linear-gradient(90deg, transparent, rgb(var(--ink) / 0.06), transparent);
+    animation: shimmer 1.3s infinite;
+  }
+}
+
+/* Animated strike-through: the line draws across the text when `.done` is applied. */
+.strike {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 55%;
+  background-size: 0% 1.5px;
+  transition: background-size 320ms cubic-bezier(.3,.7,.2,1), opacity 300ms ease, color 300ms ease;
+}
+.strike.done { background-size: 100% 1.5px; opacity: 0.45; }
+
+.row-fade { transition: opacity 300ms ease, transform 300ms ease; }
+.row-fade.leaving { opacity: 0; transform: translateX(8px); }
